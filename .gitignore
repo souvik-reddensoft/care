@@ -343,6 +343,13 @@ care/media/*
 .envs/*
 !.envs/.local/
 
+# Docker environment files with real credentials
+docker/.local.env
+docker/.production.env
+docker/.staging.env
+docker/*.env
+!docker/*.env.example
+
 test_db
 
 celerybeat-schedule*
