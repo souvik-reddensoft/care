@@ -6,8 +6,13 @@ set -euo pipefail
 ./scripts/wait_for_db.sh
 ./scripts/wait_for_redis.sh
 
+# Ensure Django settings module is set
+export DJANGO_SETTINGS_MODULE="${DJANGO_SETTINGS_MODULE:-config.settings.local}"
+
 python manage.py migrate --noinput
+
 python manage.py compilemessages -v 0
+
 python manage.py sync_permissions_roles
 python manage.py sync_valueset
 

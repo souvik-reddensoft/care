@@ -369,3 +369,23 @@ care_db.dump
 
 typst*
 .nix-data
+
+# Additional development files
+*.bak
+*.orig
+*.rej
+*.tmp
+junit.xml
+
+# Static files (generated)
+staticfiles/
+
+# Additional security files
+*.key
+*.pem
+
+# IDE and Editor files
+.vscode/
+.cursor*
+.cursorrules
+.cursorignore
