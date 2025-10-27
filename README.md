@@ -48,11 +48,26 @@ The staging instances are available at:
 #### Compose
 
 docker compose is the easiest way to get started with care.
-put the required environment variables in a `.env` file and run:
 
-```bash
-make up
-```
+#### Environment Setup
+
+1. **Copy the environment template:**
+   ```bash
+   cp docker/.local.env.example docker/.local.env
+   ```
+
+2. **Configure your credentials:**
+   Edit `docker/.local.env` and replace placeholder values with your actual credentials:
+   - Database passwords
+   - HCX integration credentials (if using Health Claim Exchange)
+   - MinIO access keys (if different from defaults)
+
+3. **Start the services:**
+   ```bash
+   make up
+   ```
+
+**⚠️ Security Note:** Never commit `docker/.local.env` to git as it contains sensitive credentials.
 
 to load fixtures for testing run:
 
